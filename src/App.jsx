@@ -33,9 +33,8 @@ export default function App( { panel = false, initialPage = 'working' } ) {
   const [workingRevision, setWorkingRevision] = useState( 0 );
   const busy = actions.opening || Boolean( state.busy );
   const unchanged = isSavedPalette( palette, state.user?.id );
-  const savedPaletteName = palette?.cloudSource?.id ? palette.name : '';
   const title = page === 'library' ? t( 'library.libraryPageTitle' ) :
-    page === 'print' ? t( 'print.title' ) : savedPaletteName || appName;
+    page === 'print' ? t( 'print.title' ) : t( 'navigation.working' );
   const pages = ['working', ...( apiUrl ? ['library'] : [] ), 'print'].map( ( view ) => ( {
     id: view,
     href: EXTENSION_PAGES.EDITOR + appViewHash( view ),
@@ -52,10 +51,7 @@ export default function App( { panel = false, initialPage = 'working' } ) {
   const header = <AppHeader panel={ panel } preferences={ <>
     <LanguageSelector compact={ panel } /><ThemeToggle />
   </> }>
-    { page === 'working' ? <div className="working-palette-heading">
-      <h1 title={ savedPaletteName || undefined } className={ savedPaletteName ? 'working-palette-name' : 'sr-only' }>{ title }</h1>
-    </div> : <h1 title={ title }>{ title }</h1> }
-    { page === 'working' && <p className="intro">{ t( panel ? 'brandIntro' : 'editorTitle' ) }</p> }
+    <h1 title={ title }>{ title }</h1>
   </AppHeader>;
   const navigationActions = ( panel || apiUrl ) ? <>
     { panel && <button type="button" disabled={ actions.opening } onClick={ actions.expand } data-tooltip={ t( 'navigation.openFull' ) } aria-label={ t( 'navigation.openFull' ) }>

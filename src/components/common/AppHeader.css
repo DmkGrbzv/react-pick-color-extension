@@ -14,8 +14,7 @@
   grid-column: 1 / -1;
   grid-row: 2;
   display: grid;
-  grid-template-rows: 30px 20px;
-  gap: 3px;
+  grid-template-rows: 30px;
   min-width: 0;
 }
 .app-brand strong {
@@ -73,24 +72,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.intro {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text-muted);
-  font-size: 11px;
-  line-height: 20px;
-  margin: 0;
-}
-.working-palette-heading {
-  min-width: 0;
-  align-self: center;
-}
-.app-header .working-palette-name {
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 500;
 }
 @media (max-width: 480px) {
   .app-header {

@@ -25,7 +25,8 @@ test( 'local-only entries and legacy routes stay offline and preserve account da
       const pending = { key: 'keep-pending', ownerId: 'existing' };
       const backup = { version: 1, createdAt: '2026-11-20T12:00:00.000Z', count: 1, palettes: [{ name: 'Offline set', items: [{ type: 'color', hex: '#112233' }] }] };
       Object.assign( storage.local.data, { language: 'en', cloudSession: session, devicePaletteBackup: backup,
-        currentPalette: { id: 'current', name: 'Keep', colors: [{ id: 'one', hex: '#AABBCC' }] } } );
+        currentPalette: { id: 'current', name: 'sdasd', cloudSource: { id: 'saved-1', ownerId: 'existing' }, colors: [{ id: 'one', hex: '#AABBCC' }] } } );
+      const originalPalette = structuredClone( storage.local.data.currentPalette );
       storage.session.data.cloudPendingSave = pending;
       storage.session.data.cloudEpoch = 'keep-epoch';
       const messages = [];
@@ -75,6 +76,8 @@ test( 'local-only entries and legacy routes stay offline and preserve account da
         assert.ok( !document.body.textContent.includes( 'Sign in with Google' ) );
         const active = () => document.querySelector( '.app-navigation-pages a[aria-current="page"]' );
         assert.equal( active().textContent, initialPage === 'print' ? 'Print / PDF' : 'Working palette' );
+        assert.equal( document.querySelector( '.app-header h1' ).textContent,
+          initialPage === 'print' ? 'Palette print preview' : 'Working palette' );
         for ( const eventName of ['hashchange', 'popstate'] ) {
           await act( async () => {
             window.history.replaceState( null, '', '#view=library' );
@@ -90,6 +93,42 @@ test( 'local-only entries and legacy routes stay offline and preserve account da
         } );
         assert.equal( messages.filter( type => type.startsWith( 'cloud:' ) ).length, 0 );
         assert.equal( messages.filter( type => type.startsWith( 'backup:' ) ).length, 0 );
+        const header = document.querySelector( '.app-header' );
+        const heading = header.querySelector( 'h1' );
+        const toolbar = document.querySelector( '.app-navigation' );
+        const workingLink = toolbar.querySelector( 'a[href*="working"]' );
+        const printLink = toolbar.querySelector( 'a[href*="print"]' );
+        const fullView = toolbar.querySelector( '.app-navigation-actions button' );
+        assert.ok( workingLink.querySelector( 'svg' ) );
+        assert.ok( printLink.querySelector( 'svg' ) );
+        assert.equal( Boolean( fullView ), panel );
+        if ( panel ) assert.ok( fullView.querySelector( 'svg' ) );
+        for ( const [language, workingTitle, printTitle] of [
+          ['en', 'Working palette', 'Palette print preview'],
+          ['uk', 'Робоча палітра', 'Попередній перегляд палітри'],
+        ] ) {
+          for ( const theme of ['light', 'dark'] ) {
+            await act( async () => storage.local.set( { language, theme } ) );
+            assert.equal( document.documentElement.dataset.theme, theme );
+            assert.equal( heading.textContent, workingTitle );
+            assert.equal( heading.className, '' );
+            assert.equal( header.querySelector( '.intro' ), null );
+            await act( async () => printLink.click() );
+            assert.equal( heading.textContent, printTitle );
+            assert.equal( heading.getAttribute( 'title' ), printTitle );
+            assert.equal( document.title, printTitle + ' — Tintoom' );
+            assert.equal( document.querySelector( '.app-header' ), header );
+            assert.equal( document.querySelector( '.app-navigation' ), toolbar );
+            assert.equal( toolbar.querySelector( '.app-navigation-actions button' ), fullView );
+            workingLink.focus();
+            assert.equal( document.activeElement, workingLink );
+            await act( async () => workingLink.click() );
+            assert.equal( heading.textContent, workingTitle );
+            assert.equal( document.title, workingTitle + ' — Tintoom' );
+            assert.deepEqual( storage.local.data.currentPalette, originalPalette );
+          }
+        }
+        await act( async () => storage.local.set( { language: 'en' } ) );
         await act( async () => document.querySelector( '.app-navigation-pages a[href*="print"]' ).click() );
         assert.equal( active().textContent, 'Print / PDF' );
         await act( async () => document.querySelector( '.app-navigation-pages a[href*="working"]' ).click() );
