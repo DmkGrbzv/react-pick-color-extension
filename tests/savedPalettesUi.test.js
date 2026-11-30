@@ -151,14 +151,16 @@ test( 'library UI allows independent login, preserves full mixed sets and requir
     const stableHeader = document.querySelector( '.app-header' );
     await click( 'Open as working palette' );
     assert.equal( opens, 1 );
-    assert.equal( document.querySelector( 'h1' ).textContent, 'Mixed set' );
+    assert.equal( document.querySelector( 'h1' ).textContent, 'Working palette' );
+    assert.equal( working.name, 'Mixed set' );
     assert.equal( document.querySelector( 'nav' ), stableNavigation );
     assert.equal( document.querySelector( '.app-header' ), stableHeader );
     assert.equal( document.querySelector( 'nav [aria-current="page"]' ).textContent, 'Working palette' );
     await act( async () => root.render( createElement( App, { panel: false, key: 'editor' } ) ) );
     assert.equal( document.querySelector( '.saved-palettes' ), null );
     assert.equal( document.querySelector( '.app-account' ).open, false );
-    assert.equal( document.querySelector( 'h1' ).textContent, 'Mixed set' );
+    assert.equal( document.querySelector( 'h1' ).textContent, 'Working palette' );
+    assert.equal( working.name, 'Mixed set' );
     const libraryLink = document.querySelector( '.app-navigation a[href="editor.html#view=library"]' );
     assert.equal( libraryLink?.getAttribute( 'href' ), 'editor.html#view=library' );
     assert.equal( libraryLink?.hasAttribute( 'target' ), false );
