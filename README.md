@@ -108,6 +108,27 @@ Transitions use a short content animation and respect reduced-motion preferences
 Only the active screen is visible or printable; application controls are excluded
 from the printed document.
 
+## Style structure
+
+The shared foundation is imported once by `src/main.jsx` through
+`src/styles/index.css`, in this order: tokens/themes, base typography/reset,
+controls, and helpers. Keep these layers global; do not import them from components.
+
+- `src/styles/tokens.css`: light/dark semantic variables and color schemes.
+- `src/styles/base.css`: document reset and typography.
+- `src/styles/controls.css`: native controls, focus indicators and shared control classes.
+- `src/styles/helpers.css`: status text and accessible visually hidden content.
+- `src/styles/components/palette-card.css`: the shared color/gradient card contract,
+  imported directly by both card components.
+- Colocated `*.module.css`: private header and layout styles.
+- Other feature/page styles remain beside their owners; migrate selectively when
+  their selectors are independent of shared contracts.
+
+Public hooks `.app`, `.palette-app`, `.panel`, `.editor` and `.app-header`
+remain available to responsive/print styles. Dynamic palette colors and print sizing
+remain runtime values. New module consumers must work in Vite and the existing
+Vite-backed Node UI tests; the alias hook alone does not load CSS Modules.
+
 ## Appearance
 
 The shared header includes light and dark theme buttons on the panel, editor, and print preview.
@@ -116,7 +137,7 @@ Light is the default; an explicit choice is saved under `chrome.storage.local.th
 and rejects stale reads. It never writes palette data. The saved theme is applied before mounting
 the page, and open views follow `chrome.storage.onChanged`.
 
-Theme colors are semantic CSS variables in `styles/base.css`; component and page styles live beside
+Theme colors are semantic CSS variables in `src/styles/tokens.css`; component and page styles live beside
 their owning JSX files. Light uses an indigo accent, dark uses mint on graphite surfaces.
 The A4 document keeps its selected white/warm-white paper and dark text in both themes.
 Theme controls and the rest of the application UI are hidden when printing.
@@ -187,8 +208,8 @@ See [backend architecture and adapter integration](backend/README.md#structure).
 `scripts/` contains build, packaging, and architecture checks.
 
 Components, features, pages, and layouts keep their CSS beside the owning JSX.
-Global theme variables remain in `src/styles/base.css`; shared card rules remain in
-`src/styles/paletteCard.css`. JSX continues to use explicit imports without barrel files.
+Global theme variables remain in `src/styles/tokens.css`; shared card rules remain in
+`src/styles/components/palette-card.css`. JSX continues to use explicit imports without barrel files.
 
 ### Dependency and state ownership
 

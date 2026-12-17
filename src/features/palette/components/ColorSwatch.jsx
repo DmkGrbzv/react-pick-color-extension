@@ -3,7 +3,7 @@ import { useId, useRef } from 'react';
 import ColorAdvisor from '@/features/color-advisor/components/ColorAdvisor.jsx';
 import ColorValues from '@/components/ui/ColorValues.jsx';
 import { colorValues } from '@/utils/colorConversion.js';
-import './ColorSwatch.css';
+import '@/styles/components/palette-card.css';
 import { useTranslation } from 'react-i18next';
 
 export default function ColorSwatch( {

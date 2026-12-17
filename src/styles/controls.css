@@ -1,0 +1,87 @@
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+select,
+input:not([type='range']):not([type='checkbox']) {
+  color: var(--text);
+  background: var(--control-bg);
+  border: var(--control-border);
+  border-radius: var(--control-radius);
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  min-height: 36px;
+  cursor: pointer;
+  line-height: 1.35;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover:not(:disabled) {
+  background: var(--hover-bg);
+}
+:where(button, select, input, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+select {
+  appearance: none;
+  padding: 8px 32px 8px 10px;
+  min-height: 36px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12px;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--accent);
+}
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.icon-button {
+  width: 34px;
+  min-height: 34px;
+  padding: 7px;
+  flex: none;
+}
+.hint {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+select:hover:not(:disabled) {
+  background-color: var(--hover-bg);
+  border-color: var(--text-muted);
+}
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+select option {
+  background: var(--surface);
+  color: var(--text);
+}

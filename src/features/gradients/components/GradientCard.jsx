@@ -1,6 +1,6 @@
 import Icon from '@/components/ui/Icon.jsx';
 import ColorValues from '@/components/ui/ColorValues.jsx';
-import '@/styles/paletteCard.css';
+import '@/styles/components/palette-card.css';
 import './GradientCard.css';
 import { useTranslation } from 'react-i18next';
 import { gradientCss, gradientDeclaration } from '@/utils/gradient.js';
