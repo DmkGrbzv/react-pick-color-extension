@@ -5,7 +5,7 @@ import App from '@/App.jsx';
 import i18n, { languageReady } from '@/i18n/index.js';
 import { ThemePreference } from '@/features/preferences/services/themePreference.js';
 import { readAppOptions } from '@/routes/appOptions.js';
-import '@/styles/base.css';
+import '@/styles/index.css';
 
 async function mountApp() {
   const container = document.getElementById( 'root' );

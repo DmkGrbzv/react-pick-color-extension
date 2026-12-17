@@ -1,4 +1,4 @@
-.app {
+.root {
   padding: 0 20px 12px;
   margin: 0 auto;
 }
@@ -10,11 +10,8 @@
   max-width: 1120px;
   padding: 0 32px 20px;
 }
-.app-footer {
-  margin-top: 26px;
-}
 @media (max-width: 380px) {
-  .app {
+  .root {
     padding-inline: 12px;
   }
 }
